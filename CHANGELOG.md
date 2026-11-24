@@ -3,6 +3,24 @@
 All notable changes to **Pertineo VFX for ComfyUI** (`comfyui-pertineo-vfx`).
 Versions follow `major.minor.patch`: patch = bug fix, minor = new nodes / options (backwards compatible).
 
+## 1.9.0 – 2026-11-24
+
+### Added
+- **Pertineo Flat Background Key** (Matting): keys a plain, flat background without a model – for generated
+  illustrations, stickers and emotes on a grey background. Background colours are sampled along the border, only
+  background connected to the border is removed (flood fill), so confetti, sparkles and neon backdrop shapes survive
+  where segmentation models drop them. Soft edge band with despill; `tolerance`, `softness`, `denoise` (median for the
+  decision only, for noisy video frames), optional `edge_band`, `seed_bottom`. `mode` "global": difference key over
+  the whole image, so background enclosed by outlines (inside a neon heart, ring or square) is removed too, with an
+  optional `protect_mask` that keeps grey parts of a subject opaque. Outputs `rgba`, `matte` and `rgb_despilled`.
+- **Pertineo Transform & Over** (Matting): 2D transform (translate in px from the canvas centre, scale, rotate
+  counter-clockwise around the layer centre) plus compositing onto a canvas – like Transform + Merge in Nuke.
+  `operation` with layer modes as in Photoshop / Krita (over, under, plus, screen, multiply, max, min, difference – the
+  formula acts only where the layer has alpha), then `opacity`. Optional `target_mask`: the visible part of the layer
+  is fitted into the bounding box of a mask drawn on the canvas (`target_fit` fit inside / fill / keep size), translate,
+  scale and rotate act on top. Layer alpha from an RGBA image or a `layer_alpha` mask (1 = opaque); without a canvas
+  the layer lands on a transparent canvas. Outputs `rgba`, `rgb` (premultiplied) and `alpha`.
+
 ## 1.8.2 – 2026-11-19
 
 ### Added

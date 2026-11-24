@@ -4,7 +4,7 @@
 # This program comes with ABSOLUTELY NO WARRANTY. It is free software, and you are welcome to
 # redistribute it under the terms of the GNU GPL v3 or later; see the LICENSE and NOTICE files.
 
-"""Pertineo VFX – Matting nodes (ViTMatte tiled refiner, trimap builder)."""
+"""Pertineo VFX – Matting nodes (ViTMatte tiled refiner, trimap builder, flat background key, transform & over)."""
 
 import os
 
@@ -364,3 +364,15 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "PertineoViTMatteRefiner": "Pertineo ViTMatte Tiled Refiner",
     "PertineoViTMatteSequence": "Pertineo ViTMatte Tiled (Sequence)",
 }
+
+# Flat Background Key (numpy only, no model)
+from .flat_key import NODE_CLASS_MAPPINGS as _FK_CLASSES, NODE_DISPLAY_NAME_MAPPINGS as _FK_NAMES  # noqa: E402
+
+NODE_CLASS_MAPPINGS.update(_FK_CLASSES)
+NODE_DISPLAY_NAME_MAPPINGS.update(_FK_NAMES)
+
+# Transform & Over (numpy / PIL only)
+from .transform_over import NODE_CLASS_MAPPINGS as _TO_CLASSES, NODE_DISPLAY_NAME_MAPPINGS as _TO_NAMES  # noqa: E402
+
+NODE_CLASS_MAPPINGS.update(_TO_CLASSES)
+NODE_DISPLAY_NAME_MAPPINGS.update(_TO_NAMES)
